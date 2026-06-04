@@ -12,14 +12,12 @@ export function EditClubPage() {
   const [logoUrl, setLogoUrl] = useState("")
   const [error, setError] = useState<string | null>(null)
 
-  const { data: club } = useQuery<any>(
-    ["club", id],
-    () => apiClient.get(`/clubs/${id}`).then((res: { data: any }) => res.data),
-    {
-      enabled: !!id,
-      retry: false,
-    }
-  )
+  const { data: club } = useQuery<any>({
+    queryKey: ["club", id],
+    queryFn: () => apiClient.get(`/clubs/${id}`).then((res: { data: any }) => res.data),
+    enabled: !!id,
+    retry: false,
+  })
 
   useEffect(() => {
     if (!club) return

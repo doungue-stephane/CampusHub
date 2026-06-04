@@ -16,14 +16,12 @@ export function EditEventPage() {
   const [status, setStatus] = useState("published")
   const [error, setError] = useState<string | null>(null)
 
-  const { data: event } = useQuery<any>(
-    ["event", id],
-    () => apiClient.get(`/events/${id}`).then((res: { data: any }) => res.data),
-    {
-      enabled: !!id,
-      retry: false,
-    }
-  )
+  const { data: event } = useQuery<any>({
+    queryKey: ["event", id],
+    queryFn: () => apiClient.get(`/events/${id}`).then((res: { data: any }) => res.data),
+    enabled: !!id,
+    retry: false,
+  })
 
   useEffect(() => {
     if (!event) return

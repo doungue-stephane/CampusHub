@@ -10,29 +10,25 @@ export function EventDetail() {
   const [feedbackComment, setFeedbackComment] = useState("")
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
-  const { data: event } = useQuery<any>(
-    ["event", id],
-    () => apiClient.get(`/events/${id}`).then((res: { data: any }) => res.data),
-    {
-      enabled: !!id,
-      retry: false,
-    }
-  )
+  const { data: event } = useQuery<any>({
+    queryKey: ["event", id],
+    queryFn: () => apiClient.get(`/events/${id}`).then((res: { data: any }) => res.data),
+    enabled: !!id,
+    retry: false,
+  })
 
-  const { data: analytics } = useQuery<any | null>(
-    ["eventAnalytics", id],
-    async () => {
+  const { data: analytics } = useQuery<any | null>({
+    queryKey: ["eventAnalytics", id],
+    queryFn: async () => {
       try {
         return await apiClient.get(`/events/${id}/analytics`).then((res: { data: any }) => res.data)
       } catch {
         return null
       }
     },
-    {
-      enabled: !!id,
-      retry: false,
-    }
-  )
+    enabled: !!id,
+    retry: false,
+  })
 
   const registerMutation = useMutation({
     mutationFn: () => apiClient.post(`/events/${id}/register`).then((res: { data: any }) => res.data),

@@ -15,14 +15,12 @@ export function EditProjectPage() {
   const [status, setStatus] = useState("open")
   const [error, setError] = useState<string | null>(null)
 
-  const { data: project } = useQuery<any>(
-    ["project", id],
-    () => apiClient.get(`/projects/${id}`).then((res: { data: any }) => res.data),
-    {
-      enabled: !!id,
-      retry: false,
-    }
-  )
+  const { data: project } = useQuery<any>({
+    queryKey: ["project", id],
+    queryFn: () => apiClient.get(`/projects/${id}`).then((res: { data: any }) => res.data),
+    enabled: !!id,
+    retry: false,
+  })
 
   useEffect(() => {
     if (!project) return
